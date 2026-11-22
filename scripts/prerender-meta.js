@@ -86,7 +86,8 @@ const staticRoutes = Object.keys(bodies);
 const guard = `<script>(function(){var p=location.pathname.replace(/\\/+$/,"")||"/";var portfolio=p.indexOf("/work/")===0&&p.slice(6).indexOf("/")<0;if(!portfolio&&${JSON.stringify(staticRoutes)}.indexOf(p)<0){var r=document.getElementById("root");if(r)r.innerHTML=""}})()</script>`;
 
 Object.entries(routes).forEach(([route, [title, description]]) => {
-  const url = route === "/" ? `${origin}/` : `${origin}${route}`;
+  const isPortfolioRoute = route.startsWith("/work/");
+  const url = route === "/" ? `${origin}/` : `${origin}${route}${isPortfolioRoute ? "" : "/"}`;
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(description)}"`)

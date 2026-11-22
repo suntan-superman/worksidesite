@@ -4,6 +4,7 @@ const ORIGIN = "https://worksidesoftware.com";
 const STATIC_ROUTES = ["/", "/services", "/work", "/about", "/contact", "/support", "/privacy", "/terms", "/articles/how-much-does-custom-software-development-cost-for-a-small-business"];
 const BUILT_IN_SLUGS = ["anyryde", "route-logistics", "sageset", "merxus-ai", "radiusiq", "property-intelligence", "workside-signals", "galageaux-arcade", "workside-logistics", "cutpro-tree-service", "sellmykernhome"];
 const xmlEscape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const staticUrl = (route) => `${ORIGIN}${route === "/" ? "/" : `${route}/`}`;
 
 function indexableSlugs(docs) {
   const overrides = new Map(docs.map((doc) => [doc.data().slug, doc.data()]));
@@ -19,7 +20,7 @@ exports.handler = async (event) => {
   try {
     const docs = await getDb().collection("workside_site_projects").limit(500).get();
     const slugs = indexableSlugs(docs.docs);
-    const staticUrls = STATIC_ROUTES.map((route) => `${ORIGIN}${route === "/" ? "/" : route}`);
+    const staticUrls = STATIC_ROUTES.map(staticUrl);
     const projectUrls = [...slugs].map((slug) => `${ORIGIN}/work/${slug}`);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticUrls, ...projectUrls].map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`).join("\n")}\n</urlset>`;
     return { statusCode: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" }, body: xml };
@@ -29,4 +30,4 @@ exports.handler = async (event) => {
   }
 };
 
-exports.__test = { indexableSlugs, staticRoutes: STATIC_ROUTES };
+exports.__test = { indexableSlugs, staticRoutes: STATIC_ROUTES, staticUrl };

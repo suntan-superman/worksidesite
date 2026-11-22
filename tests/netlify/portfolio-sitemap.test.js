@@ -6,6 +6,12 @@ test("sitemap includes the published software cost guide", () => {
   assert.ok(__test.staticRoutes.includes("/articles/how-much-does-custom-software-development-cost-for-a-small-business"));
 });
 
+test("static sitemap URLs match Netlify's slash-ending route canonicals", () => {
+  assert.equal(__test.staticUrl("/"), "https://worksidesoftware.com/");
+  assert.equal(__test.staticUrl("/services"), "https://worksidesoftware.com/services/");
+  assert.equal(__test.staticUrl("/articles/how-much-does-custom-software-development-cost-for-a-small-business"), "https://worksidesoftware.com/articles/how-much-does-custom-software-development-cost-for-a-small-business/");
+});
+
 test("sitemap keeps public defaults, excludes unpublished and non-indexable overrides, and adds published projects", () => {
   const docs = [
     { data: () => ({ slug: "sageset", status: "draft" }) },
