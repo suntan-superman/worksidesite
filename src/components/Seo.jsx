@@ -14,6 +14,7 @@ const pages = {
   "/terms": ["Terms of Use | Workside Software", "Review the terms of use for Workside Software and its services."],
   "/support": ["Product Support | Workside Software", "Get help with Workside Software products and services."],
   "/articles/how-much-does-custom-software-development-cost-for-a-small-business": ["How Much Does Custom Software Development Cost for a Small Business? | Workside Software", "Realistic cost drivers, project examples, and build-versus-buy guidance for small businesses evaluating custom software development."],
+  "/articles/small-business-ai-operations-automation": ["How Small Businesses Can Use AI to Automate Everyday Operations | Workside Software", "Practical ways small businesses can use AI and automation for customer inquiries, monitoring, and repetitive operations, with human oversight."],
 };
 
 export default function Seo() {

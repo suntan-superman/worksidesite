@@ -20,6 +20,7 @@ import Seo from "./components/Seo";
 import AdminContent from "./components/AdminContent";
 import ScrollManager from "./components/ScrollManager";
 import ArticleCustomSoftwareCost from "./components/ArticleCustomSoftwareCost";
+import ArticleAiOperations from "./components/ArticleAiOperations";
 
 
 
@@ -51,6 +52,7 @@ function App() {
           <Route path="/support" element={<Support />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/articles/how-much-does-custom-software-development-cost-for-a-small-business" element={<ArticleCustomSoftwareCost />} />
+          <Route path="/articles/small-business-ai-operations-automation" element={<ArticleAiOperations />} />
           <Route path="/terms" element={<Terms />} />
         </Routes>
       </main>

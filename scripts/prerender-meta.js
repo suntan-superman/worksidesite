@@ -54,6 +54,11 @@ const costArticleSource = read("public/articles/how-much-does-custom-software-de
 const costArticleBody = costArticleSource.match(/<main>([\s\S]*?)<\/main>/i)?.[1];
 if (!costArticleBody) throw new Error("Custom software cost article is missing its static body");
 bodies[costArticleRoute] = [null, `<article class="article-body">${costArticleBody}</article>`];
+const aiOperationsRoute = "/articles/small-business-ai-operations-automation";
+const aiOperationsSource = read("public/articles/small-business-ai-operations-automation/index.html");
+const aiOperationsBody = aiOperationsSource.match(/<main>([\s\S]*?)<\/main>/i)?.[1];
+if (!aiOperationsBody) throw new Error("AI operations article is missing its static body");
+bodies[aiOperationsRoute] = [null, `<article class="article-body">${aiOperationsBody}</article>`];
 projects.forEach((p) => {
   const visual = p.imageUrl ? `<figure><img src="${esc(p.imageUrl)}" alt="${esc(p.imageAlt || `${p.name} project image`)}" loading="lazy">${p.imageCaption ? `<figcaption>${esc(p.imageCaption)}</figcaption>` : ""}</figure>` : "";
   const publicLink = p.link ? `<p><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel || "Visit project")}</a></p>` : "";
@@ -79,7 +84,14 @@ const costArticleSchema = {
   mainEntityOfPage: `${origin}${costArticleRoute}`, datePublished: "2026-11-20", dateModified: "2026-11-20",
   author: { "@id": `${origin}/#organization` }, publisher: { "@id": `${origin}/#organization` },
 };
-const schemaFor = (route) => JSON.stringify([organization, ...(route === "/services" ? serviceSchemas : []), ...(route === costArticleRoute ? [costArticleSchema] : [])]).replace(/</g, "\\u003c");
+const aiOperationsSchema = {
+  "@context": "https://schema.org", "@type": "Article",
+  headline: "How Small Businesses Can Use AI to Automate Everyday Operations",
+  description: "Practical ways small businesses can use AI and automation for customer inquiries, monitoring, and repetitive operations, with human oversight.",
+  mainEntityOfPage: `${origin}${aiOperationsRoute}`, datePublished: "2026-11-29", dateModified: "2026-11-29",
+  author: { "@id": `${origin}/#organization` }, publisher: { "@id": `${origin}/#organization` },
+};
+const schemaFor = (route) => JSON.stringify([organization, ...(route === "/services" ? serviceSchemas : []), ...(route === costArticleRoute ? [costArticleSchema] : []), ...(route === aiOperationsRoute ? [aiOperationsSchema] : [])]).replace(/</g, "\\u003c");
 
 const template = fs.readFileSync(path.join(buildDir, "index.html"), "utf8");
 const staticRoutes = Object.keys(bodies);

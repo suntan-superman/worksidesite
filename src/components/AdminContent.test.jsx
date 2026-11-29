@@ -20,22 +20,22 @@ test("Projects section exposes the built-in import and updates persisted status 
   global.fetch = jest.fn(async (url, options = {}) => {
     const action = String(url).split("action=")[1];
     if (action === "list") return { ok: true, json: async () => ({ projects: imported ? projects.map((project) => ({ ...project, id: project.slug, status: "published", updatedAt: { _seconds: 1760000000 } })) : [], testimonials: [] }) };
-    if (action === "migrate") { imported = true; return { ok: true, json: async () => ({ created: 10, skipped: [] }) }; }
+    if (action === "migrate") { imported = true; return { ok: true, json: async () => ({ created: projects.length, skipped: [] }) }; }
     return { ok: true, json: async () => ({ ok: true }) };
   });
   render(<AdminContent />);
-  const importButton = await screen.findByRole("button", { name: "Import 10 missing projects" });
-  expect(screen.getByText("10 of 10 are not yet saved to Firestore.")).toBeTruthy();
+  const importButton = await screen.findByRole("button", { name: `Import ${projects.length} missing projects` });
+  expect(screen.getByText(`${projects.length} of ${projects.length} are not yet saved to Firestore.`)).toBeTruthy();
   fireEvent.click(importButton);
-  expect(await screen.findByText("Portfolio import complete: 10 added; 0 existing projects preserved.")).toBeTruthy();
-  expect(await screen.findByText("All 10 built-in projects are saved to Firestore.")).toBeTruthy();
-  expect(screen.getAllByText(/Saved to Firestore · Updated/)).toHaveLength(10);
+  expect(await screen.findByText(`Portfolio import complete: ${projects.length} added; 0 existing projects preserved.`)).toBeTruthy();
+  expect(await screen.findByText(`All ${projects.length} built-in projects are saved to Firestore.`)).toBeTruthy();
+  expect(screen.getAllByText(/Saved to Firestore · Updated/)).toHaveLength(projects.length);
 });
 
 test("project image fields expose separate logo, cover, and multi-screenshot upload controls", async () => {
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ projects: [], testimonials: [] }) });
   render(<AdminContent />);
-  await screen.findByRole("button", { name: "Import 10 missing projects" });
+  await screen.findByRole("button", { name: `Import ${projects.length} missing projects` });
   fireEvent.click(screen.getAllByRole("button", { name: "Edit" })[0]);
   const uploadLogo = screen.getByRole("button", { name: "Upload Logo" });
   const uploadCover = screen.getByRole("button", { name: "Upload Cover Image" });
