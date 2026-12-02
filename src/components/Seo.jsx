@@ -5,7 +5,7 @@ import { projects } from "./portfolioData";
 const origin = "https://worksidesoftware.com";
 const pages = {
   "/": ["Custom Software Development | Workside Software", "Workside Software builds custom web applications, mobile apps, AI-powered tools, and business software for companies everywhere."],
-  "/services": ["Custom Software Development Services | Workside Software", "Custom web applications, mobile apps, AI and automation, business intelligence, SaaS development, and digital growth services."],
+  "/services": ["Custom Software Development Services | Workside Software", "Bakersfield, California software development company building custom and bespoke web applications, iOS and Android apps, SaaS products, AI automation, analytics, and integrations."],
   "/work": ["Our Work | Software Products and Client Projects | Workside", "Explore software products, published mobile apps, and client projects developed by Workside Software."],
   "/about": ["About Workside Software | Custom Software Development", "Meet Workside Software, a California software company building practical applications and products for real business needs."],
   "/contact": ["Discuss Your Project | Workside Software", "Tell Workside Software about your custom software, web application, mobile app, or AI project."],
@@ -13,7 +13,7 @@ const pages = {
   "/privacy": ["Privacy Policy | Workside Software", "Read the Workside Software website and product privacy policy."],
   "/terms": ["Terms of Use | Workside Software", "Review the terms of use for Workside Software and its services."],
   "/support": ["Product Support | Workside Software", "Get help with Workside Software products and services."],
-  "/articles/how-much-does-custom-software-development-cost-for-a-small-business": ["How Much Does Custom Software Development Cost for a Small Business? | Workside Software", "Realistic cost drivers, project examples, and build-versus-buy guidance for small businesses evaluating custom software development."],
+  "/articles/how-much-does-custom-software-development-cost-for-a-small-business": ["How Much Does Custom Software Development Cost for a Small Business? | Workside Software", "Learn how custom or bespoke software development costs vary for small businesses, including websites, applications, integrations, mobile apps, maintenance and build-versus-buy choices."],
   "/articles/small-business-ai-operations-automation": ["How Small Businesses Can Use AI to Automate Everyday Operations | Workside Software", "Practical ways small businesses can use AI and automation for customer inquiries, monitoring, and repetitive operations, with human oversight."],
 };
 
