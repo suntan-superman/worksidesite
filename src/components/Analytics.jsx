@@ -4,6 +4,7 @@ import {
   disableGoogleAnalytics,
   initializeGoogleAnalytics,
   isExcludedAnalyticsPath,
+  preserveContactAttributionAndCleanQuery,
   readAnalyticsConsent,
   saveAnalyticsConsent,
   trackEvent,
@@ -19,10 +20,11 @@ function placementFor(anchor) {
 }
 
 export function AnalyticsRuntime({ analyticsConsent }) {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     if (!analyticsConsent || isExcludedAnalyticsPath()) return undefined;
+    preserveContactAttributionAndCleanQuery();
     if (!initializeGoogleAnalytics()) return undefined;
     trackPageView(pathname);
 
@@ -40,7 +42,7 @@ export function AnalyticsRuntime({ analyticsConsent }) {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [analyticsConsent, pathname]);
+  }, [analyticsConsent, pathname, search]);
 
   return null;
 }

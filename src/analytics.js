@@ -1,5 +1,6 @@
 export const MEASUREMENT_ID = "G-DMKDYECFBL";
 export const CONSENT_STORAGE_KEY = "workside-analytics-consent-v1";
+const CONTACT_ATTRIBUTION_KEY = "workside-contact-attribution-v1";
 
 const ADMIN_PATH = /^\/admin(?:\/|$)/i;
 const PRIVATE_PATHS = new Set(["/registration"]);
@@ -40,6 +41,34 @@ export function saveAnalyticsConsent(analytics) {
     // Analytics can still follow this visit's in-memory choice if storage is unavailable.
   }
   return consent;
+}
+
+export function preserveContactAttributionAndCleanQuery() {
+  const search = window.location.search;
+  if (!search) return;
+  const params = new URLSearchParams(search);
+  const attribution = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign"].map((key) => [key, params.get(key) || ""]));
+  try {
+    window.sessionStorage.setItem(CONTACT_ATTRIBUTION_KEY, JSON.stringify(attribution));
+  } catch {
+    // The address bar is still cleaned; the contact form can fall back to its current query if storage is unavailable.
+  }
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.hash}`);
+}
+
+export function readContactAttribution(search = window.location.search) {
+  const current = new URLSearchParams(search);
+  let stored = {};
+  try {
+    stored = JSON.parse(window.sessionStorage.getItem(CONTACT_ATTRIBUTION_KEY) || "{}");
+  } catch {
+    stored = {};
+  }
+  return {
+    utmSource: current.get("utm_source") || stored.utm_source || "",
+    utmMedium: current.get("utm_medium") || stored.utm_medium || "",
+    utmCampaign: current.get("utm_campaign") || stored.utm_campaign || "",
+  };
 }
 
 function publicPagePath(pathname) {

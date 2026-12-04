@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { APP_INFO } from "../constants/appInfo";
-import { isNewInquiryAccepted, trackEvent } from "../analytics";
+import { isNewInquiryAccepted, readContactAttribution, trackEvent } from "../analytics";
 
 const projectTypes = [
   ["web-application", "Custom web application"],
@@ -21,12 +21,9 @@ function newSubmissionId() {
 }
 
 function readAttribution() {
-  const params = new URLSearchParams(window.location.search);
   return {
     pagePath: window.location.pathname,
-    utmSource: params.get("utm_source") || "",
-    utmMedium: params.get("utm_medium") || "",
-    utmCampaign: params.get("utm_campaign") || "",
+    ...readContactAttribution(),
   };
 }
 

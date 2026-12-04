@@ -3,6 +3,8 @@ import {
   isExcludedAnalyticsPath,
   isNewInquiryAccepted,
   isProductionAnalyticsDomain,
+  preserveContactAttributionAndCleanQuery,
+  readContactAttribution,
   readAnalyticsConsent,
   saveAnalyticsConsent,
 } from "./analytics";
@@ -40,5 +42,14 @@ describe("Workside analytics safeguards", () => {
     expect(isNewInquiryAccepted(202, { ok: true })).toBe(false);
     expect(isNewInquiryAccepted(400, { ok: false })).toBe(false);
     expect(isNewInquiryAccepted(201, { ok: false })).toBe(false);
+  });
+
+  test("removes page query data for analytics while preserving contact UTM attribution locally", () => {
+    window.sessionStorage.clear();
+    window.history.replaceState({}, "", "/?utm_source=search-campaign&utm_medium=organic&email=private%40example.test");
+    preserveContactAttributionAndCleanQuery();
+    expect(window.location.search).toBe("");
+    expect(readContactAttribution()).toEqual({ utmSource: "search-campaign", utmMedium: "organic", utmCampaign: "" });
+    expect(window.sessionStorage.getItem("workside-contact-attribution-v1")).not.toContain("private@example.test");
   });
 });

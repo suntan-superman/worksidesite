@@ -6,6 +6,7 @@ const mockTrackEvent = jest.fn();
 
 jest.mock("../analytics", () => ({
   isNewInquiryAccepted: (status, result) => status === 201 && result?.ok === true && result?.duplicate !== true,
+  readContactAttribution: () => ({ utmSource: "", utmMedium: "", utmCampaign: "" }),
   trackEvent: (...args) => mockTrackEvent(...args),
 }));
 
