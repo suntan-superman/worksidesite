@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { usePublishedContent } from "./usePublishedContent";
+import { trackEvent, trackProductLink } from "../analytics";
 
 export function Portfolio() {
   const { projects } = usePublishedContent();
@@ -21,6 +22,12 @@ export function ProjectDetail() {
   const { slug } = useParams();
   const { projects, loaded } = usePublishedContent();
   const project = projects.find((item) => item.slug === slug);
+  const viewedProject = useRef(null);
+  useEffect(() => {
+    if (!project || viewedProject.current === project.slug) return;
+    viewedProject.current = project.slug;
+    trackEvent("portfolio_view", { project_slug: project.slug });
+  }, [project]);
   if (!project) return <main className="page-shell"><div className="container-max">{!loaded ? <p>Loading project…</p> : <><h1>Project not found</h1><Link to="/work" className="text-link">Back to our work</Link></>}</div></main>;
   const study = project.caseStudy;
   const projectImage = project.coverImageUrl || project.imageUrl || project.logoUrl || "";
@@ -28,7 +35,7 @@ export function ProjectDetail() {
   const projectImagePresentation = project.coverImageUrl || project.imageUrl ? project.imagePresentation || "cover" : "logo";
   return <main className="page-shell"><div className="container-max"><Link to="/work" className="back-link">← &nbsp; All work</Link>
     <section className={`project-detail project-${project.className || "custom"}`}>
-      <div className="project-detail-copy"><p className="eyebrow eyebrow-dark">{project.type} &nbsp; / &nbsp; {project.category}</p><h1>{project.name}</h1><p className="project-detail-lede">{project.description}</p>{(project.fullDescription || project.detail) && <p className="project-detail-body">{project.fullDescription || project.detail}</p>}{project.statusNote && <p className="status-note">{project.statusNote}</p>}{(project.link || project.websiteUrl || project.appStoreUrl || project.googlePlayUrl || project.demoUrl) && <div className="project-public-links">{[project.appStoreUrl && ["App Store", project.appStoreUrl], project.googlePlayUrl && ["Google Play", project.googlePlayUrl], project.demoUrl && ["View demo", project.demoUrl], (project.websiteUrl || project.link) && [project.linkLabel || "Visit project website", project.websiteUrl || project.link]].filter(Boolean).map(([label, url]) => <a className="button button-dark" href={url} target="_blank" rel="noopener noreferrer" key={`${label}-${url}`}>{label} <span aria-hidden="true">↗</span></a>)}</div>}</div>
+      <div className="project-detail-copy"><p className="eyebrow eyebrow-dark">{project.type} &nbsp; / &nbsp; {project.category}</p><h1>{project.name}</h1><p className="project-detail-lede">{project.description}</p>{(project.fullDescription || project.detail) && <p className="project-detail-body">{project.fullDescription || project.detail}</p>}{project.statusNote && <p className="status-note">{project.statusNote}</p>}{(project.link || project.websiteUrl || project.appStoreUrl || project.googlePlayUrl || project.demoUrl) && <div className="project-public-links">{[project.appStoreUrl && ["App Store", project.appStoreUrl], project.googlePlayUrl && ["Google Play", project.googlePlayUrl], project.demoUrl && ["View demo", project.demoUrl], (project.websiteUrl || project.link) && [project.linkLabel || "Visit project website", project.websiteUrl || project.link]].filter(Boolean).map(([label, url]) => <a className="button button-dark" href={url} target="_blank" rel="noopener noreferrer" key={`${label}-${url}`} onClick={() => trackProductLink(project.slug, url)}>{label} <span aria-hidden="true">↗</span></a>)}</div>}</div>
       {projectImage ? <figure className={`project-detail-visual visual-${projectImagePresentation}`}><img className="project-detail-image" src={projectImage} alt={projectImageAlt} loading="lazy" />{project.imageCaption && <figcaption>{project.imageCaption}</figcaption>}</figure> : <div className={`project-detail-art mark-${project.className || "custom"}`} aria-label={`${project.name} project mark`}><span>{project.mark || project.name.slice(0, 1)}</span><small>{project.name.toUpperCase()}</small><i/><i/><i/></div>}
     </section>
     {study && <section className="project-study" aria-label={`${project.name} case study`}>

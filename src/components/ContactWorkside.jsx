@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { APP_INFO } from "../constants/appInfo";
+import { isNewInquiryAccepted, trackEvent } from "../analytics";
 
 const projectTypes = [
   ["web-application", "Custom web application"],
@@ -67,6 +68,7 @@ export default function ContactWorkside() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "We could not submit your inquiry. Please try again.");
+      if (isNewInquiryAccepted(response.status, result)) trackEvent("generate_lead", { form: "project_inquiry" });
       setSubmitted(true);
     } catch (submissionError) {
       setError(submissionError.message || "We could not submit your inquiry. Please try again or email us directly.");

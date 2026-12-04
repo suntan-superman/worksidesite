@@ -21,6 +21,7 @@ import AdminContent from "./components/AdminContent";
 import ScrollManager from "./components/ScrollManager";
 import ArticleCustomSoftwareCost from "./components/ArticleCustomSoftwareCost";
 import ArticleAiOperations from "./components/ArticleAiOperations";
+import AnalyticsConsent from "./components/Analytics";
 
 
 
@@ -57,6 +58,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <AnalyticsConsent />
     </div>
   );
 }

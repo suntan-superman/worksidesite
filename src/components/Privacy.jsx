@@ -19,6 +19,10 @@ const Privacy = () => {
             <p className="text-gray-600">When you submit a project inquiry, we store the name, email address, project details, and any optional company or phone information you provide so we can review the request and follow up. Inquiry records are stored in Workside Software’s Firestore project and are accessed through authorized Workside systems. The website does not write inquiry data directly from your browser to Firestore.</p>
           </section>
           <section>
+            <h2 className="mb-4">Optional website analytics</h2>
+            <p className="text-gray-600">If you allow analytics through Privacy choices, this website loads Google Analytics 4 to measure public page visits and selected interactions, such as contact-link clicks, accepted new inquiries, portfolio views, and product-link clicks. Google Analytics may process standard browser, device, and usage information. Workside sends page paths without query strings and does not send names, email addresses, telephone numbers, inquiry contents, account identifiers, or CMS data in analytics events. Advertising measurement is not enabled. You can change or withdraw analytics consent at any time using Privacy choices; when consent is withdrawn, this website stops further Google Analytics collection and removes accessible Google Analytics cookies from this browser. The Google tag is not loaded when analytics consent has not been granted.</p>
+          </section>
+          <section>
             <h2 className="mb-4">1. Information We Collect</h2>
             <div className="space-y-3 text-gray-600">
               <div>
@@ -81,7 +85,7 @@ const Privacy = () => {
 
           <section className="pt-8 border-t border-gray-200">
             <p className="text-sm text-gray-500">
-              Last updated: January 2026
+              Last updated: December 4, 2026
             </p>
           </section>
         </div>
